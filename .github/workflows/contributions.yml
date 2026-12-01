@@ -1,0 +1,81 @@
+name: Build contribution calendar
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/contributions.yml"
+      - "glow.json"
+      - "requirements.txt"
+      - "fonts/**"
+      - "web/**"
+      - "scripts/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-glow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      pages_enabled: ${{ steps.build.outputs.pages_enabled }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare Python
+        run: |
+          python3 -m venv "$RUNNER_TEMP/contribution-glow"
+          "$RUNNER_TEMP/contribution-glow/bin/python" -m pip install --disable-pip-version-check --quiet -r requirements.txt
+          echo "$RUNNER_TEMP/contribution-glow/bin" >> "$GITHUB_PATH"
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build images and interactive page
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GLOW_USERNAME: ${{ vars.GLOW_USERNAME }}
+        run: python3 scripts/build.py --allow-stale --check-pages
+      - name: Commit generated files
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add -- assets data/contributions.json EMBED.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution calendar"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.build.outputs.pages_enabled == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: generate
+    if: needs.generate.outputs.pages_enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Deploy calendar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
