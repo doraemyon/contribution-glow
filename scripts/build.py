@@ -112,8 +112,10 @@ def embed_document(repository, branch, username, pages_url, pages_enabled):
         light_filename = filename.replace("contributions", "contributions-light", 1)
         snippets = []
         for variant, mode in ((filename, "dark"), (light_filename, "light")):
-            image = f"![{username}'s GitHub contributions]({base}/{variant}#gh-{mode}-mode-only)"
-            snippets.append(f"[{image}]({pages_url})" if pages_enabled else image)
+            marker = f"#gh-{mode}-mode-only"
+            image = f"![{username}'s GitHub contributions]({base}/{variant}{'' if pages_enabled else marker})"
+            # GitHub's theme selector matches the anchor href, not the image src.
+            snippets.append(f"[{image}]({pages_url}{marker})" if pages_enabled else image)
         lines += [f"## {title}", "", "```markdown", *snippets, "```", ""]
     if pages_enabled:
         lines += [f"[Open the interactive calendar]({pages_url}). Hover, day details and keyboard navigation work there.", ""]

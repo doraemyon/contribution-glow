@@ -66,6 +66,8 @@ class PortableBuildTests(unittest.TestCase):
         rendered = build.embed_document("someone/calendar", "feature/demo", "someone", "https://someone.github.io/calendar/", True)
         self.assertIn("someone/calendar/feature%2Fdemo/assets/contributions.svg", rendered)
         self.assertNotIn("doraemyon", rendered)
+        self.assertIn("](https://someone.github.io/calendar/#gh-dark-mode-only)", rendered)
+        self.assertIn("](https://someone.github.io/calendar/#gh-light-mode-only)", rendered)
         no_pages = build.embed_document("someone/calendar", "main", "someone", "https://someone.github.io/calendar/", False)
         self.assertNotIn("](https://someone.github.io/calendar/)", no_pages)
 
