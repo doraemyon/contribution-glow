@@ -143,7 +143,7 @@ def refresh_snapshot(username, snapshot_path, allow_stale=False):
         return snapshot
 
 
-def render_svg(snapshot):
+def render_svg(snapshot, theme="dark"):
     validate_snapshot(snapshot, snapshot["username"])
     username = snapshot["username"]
     if not LOGIN.fullmatch(username):
@@ -237,4 +237,6 @@ def render_svg(snapshot):
     for index, color in enumerate(("#20262e",) + PALETTE):
         node(legend, "rect", x=816 + index * 16, y="203", width="12", height="12", rx="2.5", fill=color)
     node(legend, "text", x="904", y="214", fill="#9198a1", **{"font-size": "11"}).text = "More"
+    from themes import apply_svg_theme
+    apply_svg_theme(svg, theme, PALETTE)
     return ET.tostring(svg, encoding="unicode", xml_declaration=False) + "\n"

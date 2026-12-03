@@ -109,14 +109,18 @@ def embed_document(repository, branch, username, pages_url, pages_enabled):
              "Copy a snippet into your profile README. Your existing introduction can stay as it is.", ""]
     for title, filename in (("Animated SVG", "contributions.svg"), ("Animated GIF", "contributions.gif"),
                             ("Static SVG", "contributions-static.svg")):
-        image = f"![{username}'s GitHub contributions]({base}/{filename})"
-        snippet = f"[{image}]({pages_url})" if pages_enabled else image
-        lines += [f"## {title}", "", "```markdown", snippet, "```", ""]
+        light_filename = filename.replace("contributions", "contributions-light", 1)
+        snippets = []
+        for variant, mode in ((filename, "dark"), (light_filename, "light")):
+            image = f"![{username}'s GitHub contributions]({base}/{variant}#gh-{mode}-mode-only)"
+            snippets.append(f"[{image}]({pages_url})" if pages_enabled else image)
+        lines += [f"## {title}", "", "```markdown", *snippets, "```", ""]
     if pages_enabled:
         lines += [f"[Open the interactive calendar]({pages_url}). Hover, day details and keyboard navigation work there.", ""]
     else:
         lines += ["To add the interactive page, select **Settings → Pages → Source → GitHub Actions**, then run the workflow again.", ""]
-    lines += ["GitHub renders README images without per-cell pointer or keyboard interaction.", ""]
+    lines += ["Keep both image lines: GitHub shows the one matching its selected light or dark theme.", "",
+              "GitHub renders README images without per-cell pointer or keyboard interaction.", ""]
     return "\n".join(lines)
 
 
@@ -130,25 +134,27 @@ def build(config, repository, username, output, *, allow_stale=False, branch="ma
     original = generator.PALETTE
     try:
         generator.PALETTE = tuple(config["colors"])
-        rendered = generator.render_svg(snapshot)
-        write_gif(snapshot, output / "assets/contributions.gif", generator.PALETTE, generator.color_index)
+        for theme, suffix in (("dark", ""), ("light", "-light")):
+            rendered = generator.render_svg(snapshot, theme)
+            (output / f"assets/contributions{suffix}.svg").write_text(rendered, encoding="utf-8", newline="\n")
+            write_gif(snapshot, output / f"assets/contributions{suffix}.gif", generator.PALETTE, generator.color_index, theme=theme)
+            static = ET.fromstring(rendered)
+            for parent in static.iter():
+                for child in list(parent):
+                    if child.tag == f"{{{generator.SVG_NS}}}animate":
+                        parent.remove(child)
+            (output / f"assets/contributions{suffix}-static.svg").write_text(
+                ET.tostring(static, encoding="unicode") + "\n", encoding="utf-8", newline="\n")
+        adaptive = generator.render_svg(snapshot, "auto")
     finally:
         generator.PALETTE = original
-    (output / "assets/contributions.svg").write_text(rendered, encoding="utf-8", newline="\n")
-    static = ET.fromstring(rendered)
-    for parent in static.iter():
-        for child in list(parent):
-            if child.tag == f"{{{generator.SVG_NS}}}animate":
-                parent.remove(child)
-    (output / "assets/contributions-static.svg").write_text(
-        ET.tostring(static, encoding="unicode") + "\n", encoding="utf-8", newline="\n")
     cache.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     dist = output / "dist"
     shutil.copytree(ROOT / "web", dist, dirs_exist_ok=True)
     (dist / "index.html").write_text(render_page(
         (ROOT / "web/index.html").read_text(encoding="utf-8"), username, repository, config
     ), encoding="utf-8", newline="\n")
-    shutil.copy2(output / "assets/contributions.svg", dist / "contributions.svg")
+    (dist / "contributions.svg").write_text(adaptive, encoding="utf-8", newline="\n")
     shutil.copy2(cache, dist / "contributions.json")
     # The font license accompanies every distributed font, including the font embedded in the SVG.
     shutil.copy2(ROOT / "fonts/OFL.txt", output / "assets/Inter-OFL.txt")

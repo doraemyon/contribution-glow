@@ -4,7 +4,8 @@ GitHub 기여 내역에 은은한 글로우 애니메이션을 더한 캘린더�
 
 [미리보기](https://doraemyon.github.io/contribution-glow/) · [템플릿으로 시작](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon) · [English](README.md)
 
-[![Contribution Glow 미리보기](assets/contributions.gif)](https://doraemyon.github.io/contribution-glow/)
+[![Contribution Glow 미리보기](assets/contributions.gif#gh-dark-mode-only)](https://doraemyon.github.io/contribution-glow/)
+[![Contribution Glow 미리보기](assets/contributions-light.gif#gh-light-mode-only)](https://doraemyon.github.io/contribution-glow/)
 
 위 이미지는 제작자의 기여 내역입니다. 내 저장소에서 처음 실행하면 내 계정의 데이터로 바뀝니다.
 
@@ -12,6 +13,7 @@ GitHub 기여 내역에 은은한 글로우 애니메이션을 더한 캘린더�
 
 - 프로필 README에 넣을 애니메이션 SVG·GIF와 정적 SVG 생성
 - 날짜별 기여 수, 마우스 효과, 키보드 탐색, 일시 정지를 지원하는 독립 페이지
+- GitHub 테마를 따르는 README 이미지와 기기 테마를 따르는 독립 페이지
 - GitHub의 기여 단계에 따라 초록 → 파랑 → 노랑 → 분홍으로 표시
 - 매일 자동 갱신. 별도 PAT나 외부 서비스 가입 없이 사용
 

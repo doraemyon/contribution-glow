@@ -4,7 +4,8 @@ A contribution calendar with a soft, animated glow. Generate it in your own repo
 
 [Live demo](https://doraemyon.github.io/contribution-glow/) · [Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon) · [한국어](README.ko.md)
 
-[![Contribution Glow preview](assets/contributions.gif)](https://doraemyon.github.io/contribution-glow/)
+[![Contribution Glow preview](assets/contributions.gif#gh-dark-mode-only)](https://doraemyon.github.io/contribution-glow/)
+[![Contribution Glow preview](assets/contributions-light.gif#gh-light-mode-only)](https://doraemyon.github.io/contribution-glow/)
 
 The preview shows the maintainer's activity. Your first build replaces it with your own.
 
@@ -12,6 +13,7 @@ The preview shows the maintainer's activity. Your first build replaces it with y
 
 - Animated SVG, animated GIF, and static SVG for your profile README.
 - A standalone calendar with day details, hover effects, keyboard navigation, and a pause control.
+- Light and dark themes: README images follow GitHub; the standalone page follows your device.
 - Four colors tied to GitHub's activity levels: green, blue, yellow, then pink.
 - A daily update workflow. No personal access token or third-party service is required.
 

@@ -95,7 +95,7 @@ class PortableBuildTests(unittest.TestCase):
         data["username"] = "someone"
         config = self.config()
         config["colors"] = ["#112233", "#223344", "#334455", "#445566"]
-        def placeholder_gif(snapshot, output, *args):
+        def placeholder_gif(snapshot, output, *args, **kwargs):
             output.write_bytes(b"GIF89a")
         with tempfile.TemporaryDirectory() as directory, patch.object(
             build.generator, "refresh_snapshot", return_value=data
@@ -113,6 +113,14 @@ class PortableBuildTests(unittest.TestCase):
             static = ET.parse(output / "assets/contributions-static.svg")
             self.assertFalse(static.findall(f".//{{{build.generator.SVG_NS}}}animate"))
             svg = ET.parse(output / "dist/contributions.svg")
+            self.assertEqual(svg.getroot().attrib["data-theme"], "auto")
+            for filename in ("contributions-light.svg", "contributions-light-static.svg", "contributions-light.gif"):
+                self.assertTrue((output / "assets" / filename).is_file(), filename)
+            light = ET.parse(output / "assets/contributions-light.svg")
+            self.assertEqual(light.getroot().attrib["data-theme"], "light")
+            embed = (output / "EMBED.md").read_text(encoding="utf-8")
+            self.assertEqual(embed.count("#gh-light-mode-only"), 3)
+            self.assertEqual(embed.count("#gh-dark-mode-only"), 3)
             ns = {"s": build.generator.SVG_NS}
             active = svg.find(".//s:g[@data-count='12']//s:rect[@class='base']", ns)
             self.assertEqual(active.attrib["fill"], "#223344")

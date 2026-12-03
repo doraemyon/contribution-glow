@@ -31,6 +31,14 @@ Levels come from GitHub. Their count thresholds can differ between accounts, so 
 
 The default halo pulses roughly every 1.8–3.1 seconds. The standalone page respects reduced-motion preferences and provides a pause button. For a motion-free README, use the static SVG snippet in `EMBED.md`.
 
+## Light and dark mode
+
+The two README image lines in `EMBED.md` use GitHub's `#gh-dark-mode-only` and `#gh-light-mode-only` markers. Keep both lines so the image follows the viewer's selected GitHub theme, even when it differs from their operating system.
+
+The standalone page follows the browser's `prefers-color-scheme` preference, including changes while the page is open. Backgrounds, text, empty days, buttons, tooltips, and the calendar update together. Dark colors are unchanged. Light-mode activity colors retain their hues and are darkened when needed to reach a 3.2:1 contrast ratio against white. Custom colors follow the same rule.
+
+Each image format has a light counterpart: `contributions-light.svg`, `contributions-light.gif`, and `contributions-light-static.svg`. The default filenames remain the dark versions for existing embeds. `dist/contributions.svg` is adaptive and used by the standalone page.
+
 ## Generated files
 
 | Path | Purpose |
