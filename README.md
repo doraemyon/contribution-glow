@@ -1,5 +1,11 @@
 # Contribution Glow
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-97ca00?style=flat)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Build status](https://img.shields.io/github/actions/workflow/status/doraemyon/contribution-glow/contributions.yml?branch=main&style=flat&label=build&logo=githubactions&logoColor=white)](https://github.com/doraemyon/contribution-glow/actions/workflows/contributions.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-e8a1c0?style=flat&logo=githubpages&logoColor=white)](https://doraemyon.github.io/contribution-glow/)
+[![Use this template](https://img.shields.io/badge/template-use%20this-79c0ff?style=flat&logo=github&logoColor=white)](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon)
+
 A contribution calendar with a soft, animated glow. Generate it in your own repository, add it to your profile README, and open the interactive version on GitHub Pages.
 
 [Live demo](https://doraemyon.github.io/contribution-glow/) · [Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon) · [한국어](README.ko.md)
@@ -21,11 +27,36 @@ The calendar reads activity visible on your public GitHub profile. It does not r
 
 ## Get started
 
-### 1. Create your copy
+### 1. Use the template or fork
 
-Choose **[Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon)** and create a **public** repository under your account. You can use any repository name. Keep the default `main` branch for the included workflow.
+For your own profile, **Use this template** is the recommended starting point. GitHub copies the code and folders into an independent repository under your account.
 
-The calendar uses the repository owner's username by default. To display a different account, set `username` in [`glow.json`](glow.json).
+| Method | Choose it when you want to… | Bringing in upstream updates |
+| --- | --- | --- |
+| **[Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon)** (recommended) | Set up a calendar for your profile and maintain it independently | Apply the changes you need manually |
+| **[Fork](https://github.com/doraemyon/contribution-glow/fork)** | Keep a connection to the original project for updates or contributions | Use GitHub's **Sync fork** |
+
+**Start with the template**
+
+1. Click **Use this template → Create a new repository** above the file list, or follow the template link above.
+2. Select your account under **Owner** and choose a repository name, such as `contribution-glow`.
+3. Set the visibility to **Public**, then click **Create repository from template**.
+
+<details>
+<summary>Start with a fork</summary>
+
+1. Click **Fork** at the top right of the repository, or follow the fork link above.
+2. Select your account under **Owner**, then click **Create fork**.
+3. In your fork, open **Actions**. If prompted, click **I understand my workflows, go ahead and enable them**.
+4. Continue with steps 2–4 below.
+
+Scheduled workflows are disabled by default in public forks, so check that Actions is enabled before the first run.
+
+</details>
+
+For either method, keep the default `main` branch. The calendar uses the repository owner's username by default. To display a different account, set `username` in [`glow.json`](glow.json).
+
+A template copies the files and folders with a fresh commit history; a fork preserves the original history and its connection to the source. Upstream code updates are not applied automatically to a repository created from a template. [GitHub documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 
 ### 2. Enable GitHub Pages
 
@@ -37,7 +68,7 @@ Pages is optional if you only want README images. With Pages disabled, image gen
 
 Open **Actions → Build contribution calendar → Run workflow**. Wait for the run to finish. After that, the calendar refreshes daily at `00:17 UTC`; scheduled runs can be delayed by GitHub.
 
-If you fork instead of using the template, enable workflows in the Actions tab first. Repository or organization policies must allow the workflow to write generated files. See [troubleshooting](docs/troubleshooting.md) if a run is blocked.
+Repository or organization policies must allow the workflow to write generated files. See [troubleshooting](docs/troubleshooting.md) if a run is blocked.
 
 ### 4. Add it to your profile
 
