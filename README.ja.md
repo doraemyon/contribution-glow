@@ -107,4 +107,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## ライセンス
 
+制作者: [doraemyon](https://github.com/doraemyon) · Copyright © 2026 doraemyon.
+
 ソースコードは [MIT](LICENSE)、同梱のInterフォントは [SIL Open Font License](fonts/OFL.txt) です。GitHubとは提携していない独立プロジェクトです。
