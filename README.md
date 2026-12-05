@@ -5,7 +5,7 @@
 
 A contribution calendar with a soft, animated glow. Generate it in your own repository, add it to your profile README, and open the interactive version on GitHub Pages.
 
-[Live demo](https://doraemyon.github.io/contribution-glow/) · [Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon) · [한국어](README.ko.md)
+[Live demo](https://doraemyon.github.io/contribution-glow/) · [Use this template](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 [![Contribution Glow preview](assets/contributions.gif)](https://doraemyon.github.io/contribution-glow/#gh-dark-mode-only)
 [![Contribution Glow preview](assets/contributions-light.gif)](https://doraemyon.github.io/contribution-glow/#gh-light-mode-only)
