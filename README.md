@@ -116,7 +116,7 @@ Open `http://127.0.0.1:8000/`. Contributions and review are welcome; see [CONTRI
 
 ## License
 
-Created by [doraemyon](https://github.com/doraemyon). Copyright © 2026 doraemyon.
+Made by [doraemyon](https://github.com/doraemyon)
 
 [MIT](LICENSE). The bundled Inter font is distributed under the [SIL Open Font License](fonts/OFL.txt).
 

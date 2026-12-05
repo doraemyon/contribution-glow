@@ -103,7 +103,7 @@ GitHub Actions가 기여 캘린더를 읽고 날짜와 수치를 검증한 뒤 �
 
 ## 개발 및 라이선스
 
-제작자: [doraemyon](https://github.com/doraemyon) · Copyright © 2026 doraemyon.
+Made by [doraemyon](https://github.com/doraemyon)
 
 Python 3.11 이상을 사용합니다. 실행 방법은 [영문 README](README.md#development), 변경 제안은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
 
