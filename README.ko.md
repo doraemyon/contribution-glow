@@ -2,9 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-97ca00?style=flat)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Build status](https://img.shields.io/github/actions/workflow/status/doraemyon/contribution-glow/contributions.yml?branch=main&style=flat&label=build&logo=githubactions&logoColor=white)](https://github.com/doraemyon/contribution-glow/actions/workflows/contributions.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-e8a1c0?style=flat&logo=githubpages&logoColor=white)](https://doraemyon.github.io/contribution-glow/)
-[![Use this template](https://img.shields.io/badge/template-use%20this-79c0ff?style=flat&logo=github&logoColor=white)](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon)
 
 GitHub 기여 내역에 은은한 글로우 애니메이션을 더한 캘린더입니다. 내 저장소에서 이미지를 생성해 프로필 README에 넣고, GitHub Pages에서 날짜별 상세 내역을 확인할 수 있습니다.
 
