@@ -2,9 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-97ca00?style=flat)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Build status](https://img.shields.io/github/actions/workflow/status/doraemyon/contribution-glow/contributions.yml?branch=main&style=flat&label=build&logo=githubactions&logoColor=white)](https://github.com/doraemyon/contribution-glow/actions/workflows/contributions.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-e8a1c0?style=flat&logo=githubpages&logoColor=white)](https://doraemyon.github.io/contribution-glow/)
-[![Use this template](https://img.shields.io/badge/template-use%20this-79c0ff?style=flat&logo=github&logoColor=white)](https://github.com/new?template_name=contribution-glow&template_owner=doraemyon)
 
 A contribution calendar with a soft, animated glow. Generate it in your own repository, add it to your profile README, and open the interactive version on GitHub Pages.
 
